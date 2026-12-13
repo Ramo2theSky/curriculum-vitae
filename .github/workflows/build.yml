@@ -24,8 +24,6 @@ jobs:
     concurrency:
       group: cv-build-${{ github.ref }}
       cancel-in-progress: true
-    env:
-      HAS_CV_DISPATCH_TOKEN: ${{ secrets.CV_DISPATCH_TOKEN != '' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -41,43 +39,24 @@ jobs:
           args: >-
             -pdf -file-line-error -halt-on-error -interaction=nonstopmode
             -output-directory=build
-            -jobname=Muhammad_Argya_Vityasy_CV
+            -jobname=Muhammad_Yusuf_Ramadhan_CV
           pre_compile: mkdir -p build && fc-cache -f
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
-          name: Muhammad_Argya_Vityasy_CV
-          path: build/Muhammad_Argya_Vityasy_CV.pdf
+          name: Muhammad_Yusuf_Ramadhan_CV
+          path: build/Muhammad_Yusuf_Ramadhan_CV.pdf
           if-no-files-found: error
 
       - name: Copy PDF to repository root
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: cp build/Muhammad_Argya_Vityasy_CV.pdf Muhammad_Argya_Vityasy_CV.pdf
+        run: cp build/Muhammad_Yusuf_Ramadhan_CV.pdf Muhammad_Yusuf_Ramadhan_CV.pdf
 
       - name: Commit rebuilt PDF
-        id: commit
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           branch: main
-          file_pattern: Muhammad_Argya_Vityasy_CV.pdf
+          file_pattern: Muhammad_Yusuf_Ramadhan_CV.pdf
           commit_message: 'chore(cv): rebuild PDF'
-
-      - name: Notify portfolio
-        if: >-
-          github.event_name == 'push' &&
-          github.ref == 'refs/heads/main' &&
-          env.HAS_CV_DISPATCH_TOKEN == 'true' &&
-          steps.commit.outputs.changes_detected == 'true'
-        env:
-          CV_DISPATCH_TOKEN: ${{ secrets.CV_DISPATCH_TOKEN }}
-        run: |
-          curl --fail --silent --show-error \
-            --max-time 15 \
-            --retry 3 \
-            --request POST \
-            --header "Accept: application/vnd.github+json" \
-            --header "Authorization: Bearer ${CV_DISPATCH_TOKEN}" \
-            --data '{"event_type":"cv-updated"}' \
-            https://api.github.com/repos/vityasyyy/portfolio/dispatches

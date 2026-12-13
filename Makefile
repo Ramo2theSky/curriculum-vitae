@@ -2,7 +2,7 @@
 
 SRC      := src/main.tex
 OUTDIR   := build
-PDF_OUT  := Muhammad_Argya_Vityasy_CV.pdf
+PDF_OUT  := Muhammad_Yusuf_Ramadhan_CV.pdf
 JOBNAME  := $(basename $(PDF_OUT))
 XELATEX  ?= xelatex
 
